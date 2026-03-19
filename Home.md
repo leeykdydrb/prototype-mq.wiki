@@ -1,5 +1,4 @@
-Welcome to the prototype-mq wiki!
-# Prototype MQ 위키
+# Prototype MQ WIKI
 
 `prototype-mq`는 **메시지 큐 인프라를 Docker로 제공하는 프로젝트**입니다.
 
@@ -20,5 +19,3 @@ docker-compose up -d
 # 중지
 docker-compose down
 ```
-
-
