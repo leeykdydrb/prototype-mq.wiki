@@ -8,14 +8,27 @@
 
 - **Kafka**: 대용량 이벤트 스트리밍 및 로그 처리
 - **RabbitMQ**: 작업 큐 및 마이크로서비스 통신
-- **ActiveMQ**: JMS 지원 및 다양한 프로토콜 지원
+- **ActiveMQ Artemis**: `apache/activemq-artemis` — JMS·AMQP 1.0 등 (호스트 AMQP 1.0 포트는 **5673**)
+
+## Compose 파일
+
+| 파일 | 용도 |
+|------|------|
+| `docker-compose.local.yml` | **로컬**: 호스트(PC)에서 실행하는 앱이 Kafka에 붙을 때 `localhost:9092`가 광고되도록 설정 |
+| `docker-compose.yml` | **컨테이너 간**: 브로커 광고 주소가 `prototype-kafka-broker:9092` (Docker 네트워크용) |
 
 ## 빠른 시작
 
 ```bash
-# 메시지 큐 시작
+cd prototype-mq
+
+# 로컬 개발(호스트에서 next/worker 실행 시 권장)
+docker-compose -f docker-compose.local.yml up -d
+
+# 또는 기본 파일
 docker-compose up -d
 
 # 중지
 docker-compose down
+# 로컬 파일로 띄운 경우 동일하게 -f docker-compose.local.yml 지정
 ```
